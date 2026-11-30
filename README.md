@@ -13,6 +13,8 @@ hosted service rendering your map.
 **📖 [Full documentation](https://docs.ubica.dev/)** — guides,
 tutorials, a layer gallery and a complete option reference.
 
+**⭐ If the panel helps you, [a star on GitHub](https://github.com/ubica-ecuador/keplergl-grafana-panel) helps others find it.**
+
 > Built on a kepler.gl pre-release (3.3.0-alpha), because the Flow layer exists nowhere else — see
 > [Compatibility](https://docs.ubica.dev/reference/compatibility.html).
 
