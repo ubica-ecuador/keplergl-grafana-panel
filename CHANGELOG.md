@@ -4,6 +4,20 @@
 entry lists what the plugin **does**, not what changed to get it there. From 1.0.0 onwards, each
 release documents what changed since the one before it.
 
+## Unreleased
+
+- **kepler.gl 3.3.0-alpha.36.** A categorical filter can float over the map; a layer can choose
+  the fields of its own tooltip; GeoJSON lines can be dashed and points take a fill opacity each;
+  Surface Fog's Water ripples, with its strength and speed; elevation callouts and styled ruler
+  labels among the annotations; a bitmap can be rotated and warped on a grid; a single-band
+  raster's value cutoff can be played. Switching a layer group back on restores each layer's own
+  visibility and the legend leaves hidden groups out; a dataset refreshed keeps the filters and
+  colours bound to its fields; flows join coincident routes and filter by polygon; the timeline
+  steps exact times between its ticks and reads ISO offsets; trips that start near 1970 play.
+  kepler now reads Excel with a SheetJS of its own: the panel still does not (it says to save
+  the sheet as CSV), and that SheetJS stays out of the plugin. The rest is kepler's Python
+  bindings and MCP bridge, which the panel does not use.
+
 ## 1.12.1 (2026-11-27)
 
 - **A split map is lit on both sides.** kepler hands its effects (Light & Shadow, fog) to the map of index 0

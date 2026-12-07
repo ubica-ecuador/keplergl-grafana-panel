@@ -208,6 +208,21 @@ const config = async (env: Env): Promise<Configuration> => {
         }
       }),
       /*
+       * kepler.gl 3.3.0-alpha.36 reads Excel files with a SheetJS of its
+       * own, in two modules of @kepler.gl/processors (`./parse-excel`, behind
+       * `./kepler-excel-loader`, and `#excel-worker-url`, a worker started
+       * from a blob: URL), about 1.2 MB each. The panel does not read Excel
+       * workbooks: both requests, from kepler's processors only, go to
+       * stubs/kepler-excel-loader.js, a loader that claims the same files and
+       * says to save them as CSV.
+       */
+      new webpack.NormalModuleReplacementPlugin(/^(\.\/kepler-excel-loader(\.js)?|#excel-worker-url)$/, (resource) => {
+        const issuer: string = resource.contextInfo?.issuer ?? '';
+        if (/@kepler\.gl[\\/]processors[\\/]/.test(issuer)) {
+          resource.request = path.resolve(process.cwd(), 'stubs', 'kepler-excel-loader.js');
+        }
+      }),
+      /*
        * `mapbox-gl` 3.x is proprietary: its LICENSE.txt puts it "under the
        * Mapbox TOS for use only with the relevant Mapbox product(s) ...
        * requires a current active Mapbox account", which cannot be

@@ -43,6 +43,8 @@ module.exports = {
     '^parquet-wasm$': '<rootDir>/tests/mocks/parquet-wasm.js',
     // ESM-only .mjs decoder reached through kepler's @luma.gl/gltf; see the mock.
     '^meshoptimizer(/.*)?$': '<rootDir>/tests/mocks/meshoptimizer.js',
+    // ESM-only, imported by kepler's annotations since 3.3.0-alpha.30; see the mock.
+    '^maplibre-gl$': '<rootDir>/tests/mocks/maplibre-gl.js',
     // A stylesheet imported as text; see the mock.
     '\\.css\\?raw$': '<rootDir>/tests/mocks/raw-css.js',
   },
