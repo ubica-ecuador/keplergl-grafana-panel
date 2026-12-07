@@ -168,9 +168,9 @@ async function openKeplerModal(page: Page, modal: string): Promise<void> {
   }, modal);
 }
 
-for (const { type, extension, file } of [
-  { type: 'GEOPARQUET', extension: 'parquet', file: 'parquet_wasm_bg.wasm' },
-  { type: 'GEOPACKAGE', extension: 'gpkg', file: 'sql-wasm.wasm' },
+for (const { extension, file } of [
+  { extension: 'parquet', file: 'parquet_wasm_bg.wasm' },
+  { extension: 'gpkg', file: 'sql-wasm.wasm' },
 ]) {
   test(`Export Data writes ${extension} with the plugin's own WebAssembly`, async ({
     gotoPanelEditPage,
@@ -195,7 +195,12 @@ for (const { type, extension, file } of [
 
     await openKeplerModal(page, 'exportData');
     const dialog = page.locator('.ReactModalPortal');
-    await dialog.locator('select.data-type-select').selectOption(type);
+    // kepler.gl 3.3.0-alpha.30 offers the format in a drop-down of its own (the "Data Type" group), no longer a <select>.
+    await dialog.getByRole('group', { name: 'Data Type' }).locator('.item-selector__dropdown').click();
+    await page
+      .locator('.list__item', { hasText: new RegExp(`^${extension}$`) })
+      .first()
+      .click();
     const download = page.waitForEvent('download');
     exporting = true;
     await dialog.locator('.modal--footer--confirm-button').click();
