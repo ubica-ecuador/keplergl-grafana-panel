@@ -160,6 +160,16 @@ Requires **Grafana `>=12.0.10 <12.1 || >=12.1.7 <12.2 || >=12.2.5`**. Those floo
 Grafana only added `react/jsx-runtime` to its module import map in those patches, and the plugin
 fails to load below them.
 
+## Installation
+
+Install it from **Administration → Plugins and data → Plugins** inside Grafana (search for *Kepler*),
+or from a terminal with the `grafana` binary's `cli` subcommand (the separate `grafana-cli` is
+deprecated), then restart Grafana:
+
+```bash
+grafana cli plugins install ubica-keplergl-panel
+```
+
 Setting it up with Docker, provisioning or a hardened Grafana is covered in the
 [install guide](https://docs.ubica.dev/guide/install.html).
 
