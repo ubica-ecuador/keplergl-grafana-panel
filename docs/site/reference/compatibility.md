@@ -34,17 +34,19 @@ proof.
 
 ### Grafana Cloud
 
-A signed community plugin is installable on Grafana Cloud once it is published there. This plugin
-is not in the catalog yet, so a Cloud install is not available. See below.
+The plugin is published in the catalog with a community signature, so a Grafana Cloud stack installs
+it like any other catalog plugin. See below.
 
 ## Signing and the catalog
 
-The plugin is **not yet listed** in the
-[Grafana plugin catalog](https://grafana.com/grafana/plugins/ubica-keplergl-panel/), and is
-therefore not signed: a plugin that has never been published cannot be, since the signature level is
-something the review grants. Once it is accepted it installs like any other catalog plugin, with no
-`allow_loading_unsigned_plugins` entry needed. See [Install](../guide/install) for both the intended
-catalog flow and the release-archive install that works until then.
+The plugin is **listed** in the
+[Grafana plugin catalog](https://grafana.com/grafana/plugins/ubica-keplergl-panel/) since
+1 December 2026, from version 1.12.1, with a **community** signature that Grafana's review granted.
+It installs like any other catalog plugin, with no `allow_loading_unsigned_plugins` entry needed.
+
+Every release from 1.12.1 on is signed, the archive on GitHub Releases as much as the catalog's. The
+releases before it are not: an install still on one needs that entry, or an upgrade. See
+[Install](../guide/install).
 
 ## Bundled libraries
 

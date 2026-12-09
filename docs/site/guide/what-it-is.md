@@ -71,7 +71,7 @@ does not do.
 | Geometry input           | GeoJSON       | GeoJSON, WKT, raw WKB/EWKB                            |
 | Layer styling            | Panel options | kepler's full layer panel, saved with the dashboard   |
 | 3D                       | —             | Extrusion, tilt, and base maps with real elevation    |
-| In the catalog           | Built in      | Not yet listed — see [Install](./install)             |
+| In the catalog           | Built in      | Listed and signed — see [Install](./install)          |
 
 Geomap is the lighter tool and it is already there. This one is what you want when the data is
 moving, when there is a lot of it, or when the styling has to go further than a panel option list.
@@ -85,7 +85,7 @@ and the two conventions worth knowing first.
 
 ## Status
 
-Version 1.0, the first release for the Grafana plugin catalog, pinned to a kepler.gl
-pre-release because the Flow layer exists nowhere else. See
+In the Grafana plugin catalog, signed, since version 1.12.1 (1 December 2026). It is pinned to a
+kepler.gl pre-release because the Flow layer exists nowhere else. See
 [Compatibility](../reference/compatibility) for the supported Grafana versions and the catalog and
 signing status.

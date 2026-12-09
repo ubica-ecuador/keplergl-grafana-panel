@@ -13,16 +13,17 @@ Two causes, in order of likelihood.
 module import map in those patches; below them the plugin cannot load. A 12.0.**5** install will
 fail even though it is "Grafana 12".
 
-**The catalog listing is still pending review.** The plugin is submitted and not yet signed, so
-until it is accepted, installing from the release archive needs it allowed explicitly:
+**An unsigned release.** Every release from 1.12.1 on is signed, from the catalog or from GitHub.
+One before it, installed from its release archive, is unsigned, and Grafana refuses to load it
+unless it is allowed explicitly:
 
 ```ini
 [plugins]
 allow_loading_unsigned_plugins = ubica-keplergl-panel
 ```
 
-Then restart Grafana. Once the catalog listing goes live, `grafana cli plugins install` needs no
-such entry. See [Install](../guide/install).
+Then restart Grafana. Better still, upgrade to a signed release, which needs no such entry. See
+[Install](../guide/install).
 
 ## The map is there but the base map is blank
 

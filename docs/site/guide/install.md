@@ -13,37 +13,37 @@ There is no backend component and nothing to install on the server beyond the pl
 
 ## Installing the plugin
 
-The plugin is **submitted** to the
-[Grafana plugin catalog](https://grafana.com/grafana/plugins/ubica-keplergl-panel/) and is awaiting
-review. Once accepted, install it like any other catalog plugin:
+The plugin is listed in the
+[Grafana plugin catalog](https://grafana.com/grafana/plugins/ubica-keplergl-panel/), signed, since
+1 December 2026 (version 1.12.1). Install it like any other catalog plugin: from **Administration →
+Plugins and data → Plugins** inside Grafana (search for *Kepler*), or from a terminal:
 
 ```bash
 grafana cli plugins install ubica-keplergl-panel
 ```
 
-or from **Administration → Plugins** inside Grafana.
+1. After the command line install, restart Grafana.
+2. Confirm it loaded under **Administration → Plugins and data → Plugins**, and that **Kepler
+   Geospatial Maps** appears in the visualisation picker when you edit a panel.
 
-1. Restart Grafana.
-2. Confirm it loaded under **Administration → Plugins**, and that **Kepler Geospatial Maps** appears
-   in the visualisation picker when you edit a panel.
+::: tip Installing without grafana.com
+A Grafana that cannot reach grafana.com can install the same signed build by hand. Download the
+release archive from
+[GitHub Releases](https://github.com/ubica-ecuador/keplergl-grafana-panel/releases), check it against
+the `.sha1` beside it, unpack it into Grafana's plugin directory — so that you end up with a
+`ubica-keplergl-panel` folder there; the default location is `/var/lib/grafana/plugins` on a package
+install, and `data/plugins` relative to the working directory otherwise, whatever your
+`paths.plugins` setting says wins — and restart Grafana.
 
-::: tip Installing while the review is pending
-Until the catalog listing goes live, `grafana cli plugins install` and the in-app installer will not
-find it. Download the release archive from
-[GitHub Releases](https://github.com/ubica-ecuador/keplergl-grafana-panel/releases), unpack it into
-Grafana's plugin directory — so that you end up with a `ubica-keplergl-panel` folder there; the
-default location is `/var/lib/grafana/plugins` on a package install, and `data/plugins` relative to
-the working directory otherwise, whatever your `paths.plugins` setting says wins — and allow it
-explicitly, since it is unsigned until the review signs it:
+Every release from 1.12.1 on carries the catalog's signature, so no `allow_loading_unsigned_plugins`
+entry is needed. Releases before it are unsigned: an install still on one needs
 
 ```ini
 [plugins]
 allow_loading_unsigned_plugins = ubica-keplergl-panel
 ```
 
-That entry becomes unnecessary once the catalog listing is live. `allow_loading_unsigned_plugins`
-disables a real check in the meantime, so only list plugins you obtained from a source you trust,
-and prefer verifying the archive's checksum against the release page.
+or, better, an upgrade.
 :::
 
 ### With Docker
@@ -56,23 +56,20 @@ services:
       GF_INSTALL_PLUGINS: ubica-keplergl-panel
 ```
 
-While the review is pending, mount the unpacked release archive instead and set the same allowance
-as an environment variable:
+Without access to grafana.com, mount the unpacked release archive instead:
 
 ```yaml
 services:
   grafana:
     image: grafana/grafana:12.0.10
-    environment:
-      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: ubica-keplergl-panel
     volumes:
       - ./ubica-keplergl-panel:/var/lib/grafana/plugins/ubica-keplergl-panel
 ```
 
 ### Grafana Cloud
 
-A signed community plugin is installable on Grafana Cloud once it is published there. This plugin
-is not in the catalog yet, so a Cloud install is not available.
+The plugin is published in the catalog with a community signature, so a Grafana Cloud stack installs
+it like any other catalog plugin, from **Administration → Plugins and data → Plugins**.
 
 ## Hardened Grafana
 
