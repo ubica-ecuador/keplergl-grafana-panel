@@ -6,7 +6,7 @@ release documents what changed since the one before it.
 
 ## Unreleased
 
-- **kepler.gl 3.3.0-alpha.36.** A categorical filter can float over the map; a layer can choose
+- **kepler.gl 3.3.0-alpha.39.** A categorical filter can float over the map; a layer can choose
   the fields of its own tooltip; GeoJSON lines can be dashed and points take a fill opacity each;
   Surface Fog's Water ripples, with its strength and speed; elevation callouts and styled ruler
   labels among the annotations; a bitmap can be rotated and warped on a grid; a single-band
@@ -14,9 +14,17 @@ release documents what changed since the one before it.
   visibility and the legend leaves hidden groups out; a dataset refreshed keeps the filters and
   colours bound to its fields; flows join coincident routes and filter by polygon; the timeline
   steps exact times between its ticks and reads ISO offsets; trips that start near 1970 play.
-  kepler now reads Excel with a SheetJS of its own: the panel still does not (it says to save
-  the sheet as CSV), and that SheetJS stays out of the plugin. The rest is kepler's Python
-  bindings and MCP bridge, which the panel does not use.
+  Since alpha.37: layer edits can be undone and redone (Ctrl+Z, Ctrl+Shift+Z with the map in
+  focus, outside a text field); a polygon filter reaches every layer of its dataset; the legend
+  highlights a range or a category on the map; points take an optional draw order; the globe
+  and the flat map turn into one another; whole-number display presets and pasting a list of
+  hex colours into a palette; Dual View video export; a map's own attribution beside the base
+  map's. Fixes to filters (exact numeric and time selections on the GPU, typed and Int64
+  bounds, polygon filters after a layer is removed), to tooltips after a dataset refresh, to
+  trips across the antimeridian, to icon sizes between the flat map and the globe, and to
+  symbol radii across latitudes. kepler now reads Excel with a SheetJS of its own: the panel
+  still does not (it says to save the sheet as CSV), and that SheetJS stays out of the plugin.
+  The rest is kepler's Python bindings and MCP bridge, which the panel does not use.
 
 ## 1.12.1 (2026-11-27)
 

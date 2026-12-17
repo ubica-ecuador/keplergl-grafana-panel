@@ -79,7 +79,10 @@ describe('the symbol layer drawing pictures, on kepler’s real Layer', () => {
     const { symbols } = render(pictureLayer(table, { pictureAnchor: 'bottom' }), table);
 
     expect(symbols.picture).toBe(true);
-    expect(symbols.keplerLayerId).toBeUndefined();
+    // kepler's own defaults (3.3.0-alpha.39) name the layer a pick belongs to,
+    // so a hover on the picture layer, whose deck id is its own, still finds
+    // the kepler layer `places` and its tooltip.
+    expect(symbols.keplerLayerId).toBe('places');
     expect(symbols.id).toBe('places-picture-symbol');
     expect(symbols.symbols).toBeUndefined();
     expect(symbols.data.map((row: { index: number }) => row.index)).toEqual([0, 1]);

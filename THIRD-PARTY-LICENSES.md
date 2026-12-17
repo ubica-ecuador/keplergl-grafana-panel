@@ -7,7 +7,7 @@ compiled third-party code and vendored assets. Their notices follow.
 
 | Library                                                                                                                                                                                                                                          | Version         | Licence              | Copyright                                                                                                           |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| kepler.gl and its `@kepler.gl/*` packages                                                                                                                                                                                                        | 3.3.0-alpha.36  | MIT                  | Copyright contributors to the kepler.gl project                                                                     |
+| kepler.gl and its `@kepler.gl/*` packages                                                                                                                                                                                                        | 3.3.0-alpha.39  | MIT                  | Copyright contributors to the kepler.gl project                                                                     |
 | @grafana/assistant                                                                                                                                                                                                                               | 0.1.34          | Apache-2.0           | Copyright Grafana Labs                                                                                              |
 | @deck.gl/core, /layers, /geo-layers and the rest                                                                                                                                                                                                 | 9.3.11          | MIT                  | Copyright Vis.gl contributors.                                                                                      |
 | @luma.gl/core and the rest                                                                                                                                                                                                                       | 9.3.6           | MIT                  | Copyright (c) 2020 vis.gl contributors                                                                              |
@@ -102,7 +102,8 @@ its own (ISC like the d3 family, but its `LICENSE` adds Mapbox to the copyright)
 3.3.0-alpha.36 bump on 2026-12-07 moved kepler's row; its remote-file loader brought in
 `@noble/hashes` (MIT), read from its own `LICENSE`. kepler's Excel loader now carries a SheetJS of its
 own; the plugin replaces it with `stubs/kepler-excel-loader.js` (see `webpack.config.ts`), so SheetJS
-is still not bundled.
+is still not bundled. The 3.3.0-alpha.39 bump on 2026-12-17 moved kepler's row and brought in no
+new package.
 
 `mapbox-gl` is the only package name in this table with two unrelated copies historically in the
 dependency tree: a top-level copy (3.35.0 as of the kepler.gl 3.3.0-alpha.21 bump) under Mapbox's
